@@ -134,7 +134,7 @@ Routine messages wrongly sent to the emergency reply: 1 of 140 on the corpus, an
 
 - **"Is this live with mothers?"** Not yet, by design. Only synthetic test participants are used until ethics approval, a NACOSTI licence, ODPC registration and a DPIA are in place.
 - **"Where does the content come from?"** It is based on the Ministry's Mother and Child Health Handbook and the national guidelines. A licensed clinical officer signs off every answer, and each answer names its source.
-- **"Where does the data go?"** In this walkthrough, messages pass through Meta (WhatsApp) and Groq in the United States, and neither keeps them for training. For the trial, the model will run on our own server in Kenya.
+- **"Where does the data go?"** In this walkthrough, messages pass through Meta (WhatsApp) and an AI service provider. Processing may occur outside Kenya. The data-use and retention practices of these providers depend on their applicable terms and configuration; no guarantee of zero retention or no training is made without verifying the specific provider and configuration in use. For the trial, the model will run on our own server in Kenya.
 - **"What if the AI is wrong?"** It never handles emergencies. Approved cards answer common questions. Its other answers are limited to Ministry content and checked by a rule before sending. Each change is scored before release, and the scores are published.
 - **"How good is the emergency detection?"** 79% on messages it was never tuned on, and about 1 in 140 normal messages wrongly gets the emergency reply. Then name what it still misses, such as some short misspellings and new Sheng wording.
 
