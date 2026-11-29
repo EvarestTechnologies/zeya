@@ -16,7 +16,7 @@ Issue #33, with the hardening items from #29. Each line has an owner. Tick a lin
 | Two-factor login required for the whole team | Raymond | [ ] |
 | Pipeline edit rights for two or three people only. Study staff get Chat Viewer and Annotation Reviewer only. | Raymond | [ ] |
 | Remove the unverified Evarest OpenAI provider and the broken Zeya Gemini provider | Raymond | [ ] |
-| Groq provider set up with zero data retention switched on in the Groq console, with a screenshot kept | Raymond | [ ] |
+| Verify the actual configured AI service provider's data-use and retention settings; if zero-retention or no-training configuration is claimed, confirm it is active and keep an audit record or screenshot | Raymond | [ ] |
 | Rotate any key or token that was ever shared in chat, email or a screenshot | Raymond | [ ] |
 | Langfuse tracing off. Built-in tracing kept, with who can open traces limited. | Raymond | [ ] |
 | Moderation auto-block off. It sends messages to an outside service and could block a mother describing an emergency. | Raymond | [ ] |
@@ -79,7 +79,7 @@ OCS ships with unsafe defaults in `config/settings.py`. Check each one on the ru
 | Ethics approval, then a NACOSTI licence | Stella | [ ] |
 | Licensed facility or county partner, and Digital Health Agency certification check | Stella | [ ] |
 | Pharmacy and Poisons Board pre-submission query on the danger-sign function | Stella | [ ] |
-| Written controller and processor agreement with Evarest; data processing agreement with Groq; transfer basis for Meta and Groq | Stella | [ ] |
+| Written controller and processor agreement with Evarest; data processing agreement with each AI service provider used; transfer basis for Meta and each provider processing data outside Kenya | Stella | [ ] |
 | Meta business verification and display name | Stella | [ ] |
 | Consent and under-18 route (#36) | Stella | [ ] |
 | Retention schedule and a scheduled deletion job. OCS has no retention setting (#37). | Raymond | [ ] |

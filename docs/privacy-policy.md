@@ -48,11 +48,11 @@ The service involves the following providers:
 
 - **Meta (WhatsApp):** Transmits messages between you and Zeya.
 - **Open Chat Studio:** Runs Zeya and stores conversations within the infrastructure configured by Evarest Technologies Ltd.
-- **Groq, Inc. (United States):** Runs the AI model that writes some answers, for questions that are not classified as danger signs and that no reviewed answer card covers. Evarest Technologies Ltd uses Groq with zero data retention, so Groq does not keep the messages it processes.
+- **AI service provider(s):** Generates some answers, for questions that are not classified as danger signs and that no reviewed answer card covers.
 
-Information sent to the AI provider is your current message, with your saved name and any phone numbers or email addresses removed, plus your stage of pregnancy, your preferred language and the reviewed Ministry of Health content. Earlier messages are not sent. Your phone number is not included in the AI prompt.
+Information sent to the AI service provider is your current message, with your saved name and any phone numbers or email addresses removed, plus your stage of pregnancy, your preferred language and the reviewed Ministry of Health content. Earlier messages are not sent. Your phone number is not included in the AI prompt.
 
-**Processing outside Kenya.** Your messages are processed outside Kenya: by Meta, to deliver WhatsApp messages, and by Groq in the United States, when an AI model writes an answer.
+**Processing outside Kenya.** Some messages may be processed outside Kenya: by Meta, to deliver WhatsApp messages, and by AI service providers, when an AI model generates an answer. The retention, data-use and deletion practices of AI service providers depend on their applicable terms of service and configuration. No guarantee that a provider will delete data promptly or refrain from using it for model training can be given without verifying the specific provider and configuration in use.
 
 The processing, retention and deletion practices of these providers are subject to their applicable terms, configurations and agreements.
 
