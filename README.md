@@ -4,13 +4,15 @@ A pregnancy companion on WhatsApp for women in Kenya, built by
 [Evarest Technologies](https://evarestke.com/zeya/) on
 [Open Chat Studio](https://github.com/dimagi/open-chat-studio).
 
-ZEYA answers questions about pregnancy in English and Kiswahili, using World Health
-Organization and Kenya Ministry of Health guidelines, and fits each answer to the
-woman's week of pregnancy. When a message describes a danger sign, she gets an
+ZEYA answers questions about pregnancy in English and Kiswahili, using Kenya Ministry
+of Health guidelines (the MCH Handbook, the 2024 national guidelines and the Basic
+Obstetric Protocols), and fits each answer to the woman's week of pregnancy. When a message describes a danger sign, she gets an
 emergency message at once, before any AI runs.
 
-**Status:** preparing for a randomised controlled trial in Migori County. Not yet open
-to users.
+**Status:** release 1 is being tested with synthetic test participants only. ZEYA is
+not open to the public. Real participants will join only after ethics approval, a
+NACOSTI research licence, ODPC registration and a data protection impact assessment.
+A study in Migori County is being prepared.
 
 ## How it works
 
@@ -18,15 +20,18 @@ Every WhatsApp message goes through one Open Chat Studio pipeline:
 
 ```
 WhatsApp message
-   └─> danger-sign gate (Python node, 39 fixed rules for 8 danger signs, English and Kiswahili)
-          ├─ danger sign ─> emergency message (no AI): 999 or 112, ambulance 922, Kenya Red Cross 1199
-          └─ safe ─> registration (consent, name, weeks of pregnancy)
-                        └─ registered ─> Gemini, with her week of pregnancy as context
+   └─> danger-sign gate (Python node, 159 fixed patterns for 9 danger signs, English and Kiswahili)
+          ├─ danger sign ─> emergency message (no AI): ambulance 922, emergency 999 or 112
+          └─ safe ─> access check (approved testers only)
+                        └─> registration (consent, name, weeks of pregnancy)
+                               └─ registered ─> approved answer card, or the AI model with
+                                                her week of pregnancy as context, then an
+                                                output check (no drug names, doses or diagnoses)
 ```
 
-The eight danger signs are bleeding, severe headache or blurred vision, fever,
-reduced fetal movement, severe abdominal pain, water breaking, convulsions and
-swelling.
+The nine danger signs are bleeding, severe headache or blurred vision, looking pale,
+fever, reduced fetal movement, severe abdominal pain, water breaking, convulsions
+and swelling.
 
 Open Chat Studio provides the WhatsApp channel, sessions, history, participants and
 the transcript export. The safety-critical and study-critical logic lives in this
@@ -38,19 +43,23 @@ repository.
   emergency branch has no model call.
 - **The pipeline is generated from this repository** (`ocs/build_pipeline.py`).
   Nobody edits the danger rules in the Open Chat Studio screen.
-- **Tested under Open Chat Studio's sandbox rules.** `make test-ocs` runs 307 tests
-  with a copy of Open Chat Studio's RestrictedPython sandbox, or with the real one
+- **Tested under Open Chat Studio's sandbox rules.** `make test-ocs` runs the full
+  test suite with a copy of Open Chat Studio's RestrictedPython sandbox, or with the real one
   when `OCS_SOURCE` points to a checkout.
 - **Drift check.** `ocs/check_drift.py` compares the live pipeline with the
   repository before each release.
+- **Measured honestly.** On held-out set F, which no pattern was tuned on, the gate
+  catches 22 of 28 emergencies (79%). The target is 95%, so work continues. Full
+  results are in [docs/scores.md](docs/scores.md).
 - **Every behaviour change is logged** for the study, with its reason, in
   [docs/ocs-migration.md](docs/ocs-migration.md).
 
 ## Research use
 
-Anyone in Kenya can use ZEYA. Only women enrolled by the study team, imported with
-`ocs/seed_participants.py`, are trial participants. Everyone else gets a general
-welcome and never appears in the study export. `ocs/export_adapter.py` converts Open
+During release 1, only approved testers can use ZEYA. Once the study is approved,
+only women enrolled by the study team, imported with `ocs/seed_participants.py`, will
+be study participants. Anyone else gets a fixed reply and never appears in the study
+export. `ocs/export_adapter.py` converts Open
 Chat Studio transcripts into the study's columns, with study numbers instead of names
 or phone numbers.
 
@@ -81,7 +90,7 @@ backend/, frontend/    The original FastAPI and React app, kept for exporting
 git clone https://github.com/EvarestTechnologies/zeya.git
 cd zeya
 python3 -m venv .venv && .venv/bin/pip install -r ocs/requirements-dev.txt
-make test-ocs PYTHON=.venv/bin/python   # 307 tests
+make test-ocs PYTHON=.venv/bin/python   # full test suite
 make lint-ocs PYTHON=.venv/bin/python
 ```
 
